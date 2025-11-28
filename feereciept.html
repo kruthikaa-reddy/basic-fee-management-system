@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Fee Payment Receipt</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background:#f6f6f6; }
+    .receipt { max-width:600px; margin:0 auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    .header { text-align:center; margin-bottom:12px; }
+    .header h2 { margin:0; }
+    .meta { display:flex; justify-content:space-between; margin-bottom:16px; }
+    .meta div { width:48%; }
+    table { width:100%; border-collapse:collapse; margin-bottom:16px; }
+    td, th { padding:8px 6px; border-bottom:1px solid #e8e8e8; text-align:left; }
+    .total { font-weight:700; font-size:1.1rem; }
+    .actions { text-align:center; }
+    button { padding:8px 14px; margin:6px; border: none; border-radius:6px; cursor:pointer; }
+    button.print { background:#2b8aef; color:#fff; }
+    button.download { background:#28a745; color:#fff; }
+    @media print {
+      body { background: white; }
+      .actions { display:none; }
+      .receipt { box-shadow:none; border-radius:0; margin:0; width:100% }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="receipt" id="receipt">
+    <div class="header">
+      <h2>PRESIDENCY UNIVERSITY</h2>
+      <div>Fee Payment Receipt</div>
+    </div>
+
+    <div class="meta">
+      <div>
+        <strong>Student:</strong><b><span id="studentName">Chirasvi</b></span><br>
+        <strong>Student ID:</strong><b><span id="studentId">2024******</b></span><br>
+        <strong>Course:</strong><b><span id="course">B.Tech[IST]</b></span>
+      </div>
+      <div style="text-align:right;">
+        <strong>Receipt No:</strong> <span id="receiptNo">R-20251120-001</span><br>
+        <strong>Date:</strong> <span id="date">18.2.2025S</span><br>
+        <strong>Payment Method:</strong> <span id="payMethod">Online</span>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th style="text-align:right">Amount (₹)</th>
+        </tr>
+      </thead>
+      <tbody id="lineItems">
+        <tr>
+          <td>Tuition Fee - Semester 1</td>
+          <td style="text-align:right">25,000.00</td>
+        </tr>
+        <tr>
+          <td>Transport Fee</td>
+          <td style="text-align:right">15,000.00</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td class="total">Total Paid</td>
+          <td class="total" style="text-align:right" id="totalAmount">40,000.00</td>
+        </tr>
+      </tfoot>
+    </table><br><br>
+
+    <div class="actions">
+      <button class="print" onclick="printReceipt()">Print</button>
+    </div>
+  </div>
+
+<script>
+  function formatNumber(x) {
+    return x.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+
+  function getReceiptData() {
+    const items = [];
+    document.querySelectorAll('#lineItems tr').forEach(row => {
+      const desc = row.cells[0].innerText.trim();
+      const amtText = row.cells[1].innerText.replace(/,/g,'').trim();
+      const amount = parseFloat(amtText) || 0;
+      items.push({ description: desc, amount });
+    });
+
+    return {
+      institute: document.querySelector('.header h2').innerText.trim(),
+      studentName: document.getElementById('studentName').innerText,
+      studentId: document.getElementById('studentId').innerText,
+      course: document.getElementById('course').innerText,
+      receiptNo: document.getElementById('receiptNo').innerText,
+      date: document.getElementById('date').innerText,
+      paymentMethod: document.getElementById('payMethod').innerText,
+      items,
+      total: parseFloat(document.getElementById('totalAmount').innerText.replace(/,/g,'')) || 0
+    };
+  }
+
+  function downloadTextReceipt() {
+    const r = getReceiptData();
+    let txt = `${r.institute}\nFee Payment Receipt\n\n`;
+    txt += `Receipt No: ${r.receiptNo}\nDate: ${r.date}\n\n`;
+    txt += `Student: ${r.studentName}\nStudent ID: ${r.studentId}\nCourse: ${r.course}\nPayment Method: ${r.paymentMethod}\n\n`;
+    txt += `Items:\n`;
+    r.items.forEach(i => {
+      txt += ` - ${i.description} : ₹ ${formatNumber(i.amount)}\n`;
+    });
+    txt += `\nTotal Paid: ₹ ${formatNumber(r.total)}\n\n`;
+    txt += `Notes: This is a computer-generated receipt.`;
+
+    const blob = new Blob([txt], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${r.receiptNo || 'receipt'}.txt`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function downloadJsonReceipt() {
+    const r = getReceiptData();
+    const blob = new Blob([JSON.stringify(r, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${r.receiptNo || 'receipt'}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function printReceipt() {
+    // Opens the browser print dialog — user can choose "Save as PDF"
+    window.print();
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment History</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; background:#f6f6f6; padding:20px; }
+    .container { max-width:800px; margin:0 auto; background:#fff; padding:20px; 
+                 border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    h2 { text-align:center; margin-bottom:20px; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { padding:10px; border-bottom:1px solid #e0e0e0; text-align:left; }
+    th { background:#f0f0f0; }
+    .btn {
+      background:#2b8aef; color:#fff; padding:6px 12px; border:none;
+      border-radius:6px; cursor:pointer;
+    }
+    .btn:hover { opacity:0.9; }
+    .note { margin-top:10px; font-size:14px; color:#555; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Payment History</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Receipt No.</th>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Amount (₹)</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>R-20251120-001</td>
+        <td>18-02-2025</td>
+        <td>Tuition Fee + Transport Fee</td>
+        <td>40,000.00</td>
+      </tr>
+
+      <tr>
+        <td>R-20240110-112</td>
+        <td>10-01-2024</td>
+        <td>Tuition Fee - Semester 2</td>
+        <td>25,000.00</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  function viewReceipt(file) {
+    window.open(file, "_blank");
+  }
+</script>
+
+</body>
+</html
